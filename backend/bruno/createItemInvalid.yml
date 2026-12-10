@@ -1,0 +1,26 @@
+info:
+  name: createItemInvalid
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: http://localhost:8080/api/items
+  body:
+    type: json
+    data: |-
+      {
+        "category": "",
+        "name": "",
+        "icon": "⚗️",
+        "rarity": "SELTEN",
+        "baseValue": -5
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

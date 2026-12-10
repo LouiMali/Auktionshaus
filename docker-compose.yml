@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:18
+    container_name: auktionshaus-postgres
+    environment:
+      POSTGRES_USER: auktionshausUser
+      POSTGRES_PASSWORD: auktionshausPW
+      POSTGRES_DB: auktionshausdb
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - auktionshaus-data:/var/lib/postgresql
+
+volumes:
+  auktionshaus-data:

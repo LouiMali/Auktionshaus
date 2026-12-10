@@ -1,0 +1,27 @@
+info:
+  name: updateItem
+  type: http
+  seq: 8
+
+http:
+  method: PUT
+  url: http://localhost:8080/api/items/1
+  body:
+    type: json
+    data: |-
+      {
+        "category": "Waffe",
+        "name": "Geschärftes Kurzschwert",
+        "description": "Frisch geschliffen, fast wie neu.",
+        "icon": "🗡️",
+        "rarity": "GEWOEHNLICH",
+        "baseValue": 35
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

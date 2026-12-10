@@ -1,0 +1,27 @@
+info:
+  name: createItem
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: http://localhost:8080/api/items
+  body:
+    type: json
+    data: |-
+      {
+        "category": "Trank",
+        "name": "Trank der Eile",
+        "description": "Wer ihn trinkt, ist für kurze Zeit doppelt so schnell.",
+        "icon": "⚗️",
+        "rarity": "SELTEN",
+        "baseValue": 75
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

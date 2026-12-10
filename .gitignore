@@ -1,0 +1,8 @@
+# Each part has its own .gitignore, this one covers the whole repository
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example

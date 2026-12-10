@@ -1,0 +1,26 @@
+info:
+  name: updateUnknownItem
+  type: http
+  seq: 9
+
+http:
+  method: PUT
+  url: http://localhost:8080/api/items/999
+  body:
+    type: json
+    data: |-
+      {
+        "category": "Waffe",
+        "name": "Gibt es nicht",
+        "icon": "🗡️",
+        "rarity": "GEWOEHNLICH",
+        "baseValue": 1
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

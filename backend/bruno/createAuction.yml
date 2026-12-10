@@ -1,0 +1,24 @@
+info:
+  name: createAuction
+  type: http
+  seq: 15
+
+http:
+  method: POST
+  url: http://localhost:8080/api/auctions
+  body:
+    type: json
+    data: |-
+      {
+        "itemId": 2,
+        "startPrice": 80,
+        "durationMinutes": 5
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
