@@ -10,6 +10,7 @@ import NewItemPage from "./pages/NewItemPage";
 import EditItemPage from "./pages/EditItemPage";
 import NewAuctionPage from "./pages/NewAuctionPage";
 import LoginPage from "./pages/LoginPage";
+import RegisterPage from "./pages/RegisterPage";
 import NotFoundPage from "./pages/NotFoundPage";
 
 function App() {
@@ -40,6 +41,7 @@ function App() {
             />
           }
         />
+        <Route path="/register" element={<RegisterPage />} />
         <Route element={<RequireLogin isLoggedIn={isLoggedIn} />}>
           <Route path="/items/new" element={<NewItemPage />} />
           <Route path="/items/:id/edit" element={<EditItemPage />} />
