@@ -10,6 +10,8 @@ import org.springframework.stereotype.Service;
 @Service
 public class AppUserService {
 
+    private static final int START_GOLD = 1000;
+
     private final AppUserRepository appUserRepository;
 
     public AppUserService(AppUserRepository appUserRepository) {
@@ -17,12 +19,12 @@ public class AppUserService {
     }
 
     public AppUserDTO register(RegisterRequest request) {
-        AppUser user = new AppUser(request.username(), request.password(), Role.PLAYER);
+        AppUser user = new AppUser(request.username(), request.password(), START_GOLD, Role.PLAYER);
         AppUser saved = appUserRepository.save(user);
         return toDTO(saved);
     }
 
     private AppUserDTO toDTO(AppUser user) {
-        return new AppUserDTO(user.getId(), user.getUsername(), user.getRole().name());
+        return new AppUserDTO(user.getId(), user.getUsername(), user.getGold(), user.getRole().name());
     }
 }
