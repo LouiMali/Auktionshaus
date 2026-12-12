@@ -8,7 +8,7 @@ Siehe `permissions.md`. Kurz: `PLAYER` bietet, versteigert und sieht eigene Date
 
 ## Passwörter
 
-- Gespeichert als BCrypt-Hash in `app_users.password`, nie im Klartext.
+- Gespeichert als BCrypt-Hash in `app_users.password_hash`, nie im Klartext.
 - Das Passwort der Testbenutzer steht nur in `backend/secrets.properties` und `backend/bruno/.env`, beide in `.gitignore`.
 - Das Login im Klartext aus dem Startpunkt (`LoginPage.jsx`) wird entfernt.
 

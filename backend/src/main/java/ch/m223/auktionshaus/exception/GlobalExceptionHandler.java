@@ -48,4 +48,10 @@ public class GlobalExceptionHandler {
         return new ErrorResponse(400, "Die Eingaben sind ungültig.",
                 Map.of(exception.getField(), exception.getMessage()));
     }
+
+    @ExceptionHandler(UsernameTakenException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public ErrorResponse handleUsernameTaken(UsernameTakenException exception) {
+        return new ErrorResponse(409, exception.getMessage(), Map.of());
+    }
 }
