@@ -1,13 +1,12 @@
 package ch.m223.auktionshaus.config;
 
-import ch.m223.auktionshaus.model.Auction;
-import ch.m223.auktionshaus.model.Category;
-import ch.m223.auktionshaus.model.Item;
-import ch.m223.auktionshaus.model.Rarity;
+import ch.m223.auktionshaus.model.*;
+import ch.m223.auktionshaus.repository.AppUserRepository;
 import ch.m223.auktionshaus.repository.AuctionRepository;
 import ch.m223.auktionshaus.repository.CategoryRepository;
 import ch.m223.auktionshaus.repository.ItemRepository;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
 import java.time.Duration;
@@ -20,12 +19,22 @@ public class DataSeeder implements CommandLineRunner {
     private final CategoryRepository categoryRepository;
     private final ItemRepository itemRepository;
     private final AuctionRepository auctionRepository;
+    private final AppUserRepository appUserRepository;
+    private final PasswordEncoder passwordEncoder;
 
-    public DataSeeder(CategoryRepository categoryRepository, ItemRepository itemRepository,
-                      AuctionRepository auctionRepository) {
+    public DataSeeder(
+            CategoryRepository categoryRepository,
+            ItemRepository itemRepository,
+            AuctionRepository auctionRepository,
+            AppUserRepository appUserRepository,
+            PasswordEncoder passwordEncoder
+    ) {
         this.categoryRepository = categoryRepository;
         this.itemRepository = itemRepository;
         this.auctionRepository = auctionRepository;
+        this.appUserRepository = appUserRepository;
+        this.passwordEncoder = passwordEncoder;
+
     }
 
     @Override
@@ -59,6 +68,12 @@ public class DataSeeder implements CommandLineRunner {
                     new Auction(items.get(2), 200, now.plus(Duration.ofMinutes(30))),
                     new Auction(items.get(6), 50, now.plus(Duration.ofMinutes(10))),
                     new Auction(items.get(7), 800, now.plus(Duration.ofHours(2)))));
+        }
+        if (appUserRepository.count() == 0) {
+            appUserRepository.saveAll(List.of(
+                    new AppUser("admin", passwordEncoder.encode("auktion1234"), 1000, Role.ADMIN),
+                    new AppUser("mira", passwordEncoder.encode("auktion1234"),1000, Role.PLAYER),
+                    new AppUser("brom", passwordEncoder.encode("auktion1234"), 500,Role.PLAYER)));
         }
     }
 }
