@@ -15,4 +15,4 @@ Ein Auktionshaus mit React und Vite. Items und Auktionen kommen vom Backend im O
 
 ## Aussehen
 
-Alles Aussehen steht in `src/auktionshaus-ui.css`. Oben in der Datei steht, welche Klassen es gibt. Die Farben stehen als Variablen in `:root`. Für die Fraktionen ab 03B ist schon alles vorbereitet: Ein Attribut `data-faction="sonnenwacht"` oder `data-faction="aschenfaust"` auf einem Element färbt alles darin in den Farben der Fraktion.
+Alles Aussehen steht in `src/auktionshaus-ui.css`. Oben in der Datei steht, welche Klassen es gibt. Die Farben stehen als Variablen in `:root`.

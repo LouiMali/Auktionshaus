@@ -2,7 +2,7 @@
 
 ## Idee
 
-Ein Auktionshaus für Items aus einem Fantasy-Katalog. Jede Person registriert sich, wählt eine Fraktion (`sonnenwacht` oder `aschenfaust`) und bekommt 1000 Gold. Mit dem Gold bietet sie auf Auktionen anderer Personen oder versteigert selbst ein Item aus dem Katalog. Wer überboten wird, bekommt sein Gold zurück. Ist eine Auktion vorbei, bekommt der Gewinner das Item und der Verkäufer das Gold. Den Katalog pflegt ein Admin.
+Ein Auktionshaus für Items aus einem Fantasy-Katalog. Jede Person registriert sich, bekommt 1000 Gold. Mit dem Gold bietet sie auf Auktionen anderer Personen oder versteigert selbst ein Item aus dem Katalog. Wer überboten wird, bekommt sein Gold zurück. Ist eine Auktion vorbei, bekommt der Gewinner das Item und der Verkäufer das Gold. Den Katalog pflegt ein Admin.
 
 ## Rollen
 

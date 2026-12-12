@@ -5,7 +5,7 @@ Auktionshaus für mehrere Benutzer, Stand nach der Planung. Die Spalte Story nen
 ## Wie wir testen
 
 - Backend mit `.\mvnw test` im Ordner `backend`, Docker muss laufen. Frontend mit `npm test` im Ordner `frontend`. Von Hand mit Bruno, die Sammlung im Ordner `backend/bruno`.
-- Testbenutzer: `admin` mit der Rolle `ADMIN`, `mira` (Fraktion `sonnenwacht`) und `brom` (Fraktion `aschenfaust`) mit der Rolle `PLAYER`. Das Passwort steht nur in `backend/secrets.properties` und `backend/bruno/.env`, nicht hier.
+- Testbenutzer: `admin` mit der Rolle `ADMIN`, `mira` und `brom` mit der Rolle `PLAYER`. Das Passwort steht nur in `backend/secrets.properties` und `backend/bruno/.env`, nicht hier.
 - Ein Test legt nur eigene Daten an: einen eigenen Benutzer mit eigenem Namen, ein eigenes Item und eine eigene Auktion. Am Schluss löscht er sie wieder, damit die Daten der Testbenutzer gleich bleiben.
 - Gleichzeitige Fälle (F4, N1) prüfen wir mit zwei Browserfenstern oder zwei Bruno-Anfragen mit derselben Version.
 

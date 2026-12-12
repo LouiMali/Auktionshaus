@@ -21,17 +21,13 @@
                            colour a name, an icon frame or a badge by rarity
           price            a gold amount, big and shining
           countdown        the time left, add "urgent" for the last minute
-          badge            category, rarity, role, faction
+          badge            category, rarity, role
           list             a ul that is a list of records
           stats, stat      boxes with a number and a label
           field, error, hint, invalid
                            form fields and their messages
           alert, alert-error, alert-success, alert-warning
           loading, empty, muted, row, row-end, spacer, center
-     4. Factions (from 03B): put data-faction="sonnenwacht" or
-        data-faction="aschenfaust" on any element, for example on <main>
-        or on a card. Everything inside takes the colours of the faction.
-        Class faction-badge shows the name of a faction in its colour.
 
    Everything is plain CSS. No framework, no build step, no npm package.
    Colours, spacing and type live in the tokens below. Change a token and
@@ -81,25 +77,6 @@
   --space: 16px;
   --shadow: 0 18px 40px rgba(0, 0, 0, .55);
   --speed: .15s;
-}
-
-/* the two factions, see point 4 above */
-[data-faction="sonnenwacht"] {
-  --accent: #e2b84a;
-  --accent-bright: #ffd877;
-  --accent-deep: #2f5fa8;
-  --glow: rgba(111, 160, 224, .40);
-  --border-strong: #3f6aa8;
-  --faction: #6fa0e0;
-}
-[data-faction="aschenfaust"] {
-  --accent: #e0582a;
-  --accent-bright: #ff8a4c;
-  --accent-deep: #7a1f0c;
-  --accent-ink: #1e0700;
-  --glow: rgba(224, 88, 42, .40);
-  --border-strong: #8a3a22;
-  --faction: #e0582a;
 }
 
 /* --- base ------------------------------------------------------- */
@@ -442,7 +419,6 @@ a.auction-card:hover {
 .badge-warning { color: var(--warning); box-shadow: inset 0 0 0 1px var(--warning); }
 .badge-danger { color: var(--danger); box-shadow: inset 0 0 0 1px var(--danger); }
 .badge[class*="rarity-"] { color: var(--rarity); box-shadow: inset 0 0 0 1px var(--rarity); }
-.faction-badge { color: var(--faction, var(--accent)); box-shadow: inset 0 0 0 1px var(--faction, var(--accent)); }
 
 /* --- forms ------------------------------------------------------- */
 label { display: block; font-size: 14px; color: var(--text-muted); margin: 0 0 6px; }
