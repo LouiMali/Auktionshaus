@@ -7,6 +7,7 @@ function Navigation() {
       <NavLink to="/market">Markt</NavLink>
       <NavLink to="/items">Katalog</NavLink>
       <NavLink to="/login">Login</NavLink>
+      <NavLink to="/Register">Register</NavLink>
     </nav>
   );
 }
